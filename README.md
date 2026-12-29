@@ -17,3 +17,11 @@ python -m http.server 4173
 Then visit `http://localhost:4173`.
 
 No build step or dependencies required.
+
+## Agent-chain development milestone
+
+The separate [`platform/chain`](platform/chain/README.md) workspace contains
+the initial local-only development chain. The ecosystem architecture and
+milestone boundaries are documented in
+[`docs/architecture.md`](docs/architecture.md). These components do not alter
+the game or its GitHub Pages deployment.
