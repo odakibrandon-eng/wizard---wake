@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10110f">
+    <title>The Wizard's Wake</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="The Wizard's Wake home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>EMBER &amp; OAK</span>
+        </a>
+        <div class="campaign-label"><span class="live-dot"></span> A SOLO ADVENTURE</div>
+        <button class="reset-button" id="reset-button" type="button">↻ <span>New run</span></button>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> AN OLD TALE, NOT YET ENDED</div>
+          <h1>The Wizard's <em>Wake</em></h1>
+          <p class="intro-copy">The valley is going quiet. Follow the ashfall, gather what strength you can, and find the one who started it.</p>
+        </section>
+
+        <section class="game-layout" aria-label="Adventure">
+          <div class="adventure-column">
+            <section class="scene-card" id="scene-card" aria-live="polite">
+              <div class="scene-art" id="scene-art">
+                <div class="moon"></div>
+                <div class="ridge ridge-back"></div>
+                <div class="ridge ridge-front"></div>
+                <div class="scene-vignette"></div>
+                <div class="avatar-stage" aria-label="Rowan the hunter faces Malovar the wizard">
+                  <figure class="character hero-character">
+                    <div class="character-level" id="avatar-level">LV. 1</div>
+                    <div class="avatar-model hero-model" aria-hidden="true">
+                      <div class="avatar-head hero-head"><span class="avatar-eyes"></span><span class="avatar-mouth"></span></div>
+                      <div class="avatar-neck"></div>
+                      <div class="avatar-body hero-body"><span class="chest-buckle"></span></div>
+                      <div class="avatar-arm arm-left hero-arm"></div>
+                      <div class="avatar-arm arm-right hero-arm"></div>
+                      <div class="avatar-leg leg-left hero-leg"></div>
+                      <div class="avatar-leg leg-right hero-leg"></div>
+                      <div class="avatar-boots"></div>
+                    </div>
+                    <figcaption><strong>ROWAN</strong><small>THE HUNTER</small></figcaption>
+                  </figure>
+                  <span class="versus-mark" aria-hidden="true">VS</span>
+                  <figure class="character wizard-character">
+                    <div class="target-mark">TARGET</div>
+                    <div class="avatar-model wizard-model" aria-hidden="true">
+                      <div class="wizard-hat"></div>
+                      <div class="avatar-head wizard-head"><span class="wizard-eyes"></span></div>
+                      <div class="avatar-neck wizard-neck"></div>
+                      <div class="avatar-body wizard-body"><span class="wizard-sigil">✦</span></div>
+                      <div class="avatar-arm arm-left wizard-arm"></div>
+                      <div class="avatar-arm arm-right wizard-arm"><span class="spell-orb"></span></div>
+                      <div class="avatar-leg leg-left wizard-leg"></div>
+                      <div class="avatar-leg leg-right wizard-leg"></div>
+                    </div>
+                    <figcaption><strong>MALOVAR</strong><small>THE ASHEN WIZARD</small></figcaption>
+                  </figure>
+                </div>
+                <div class="scene-caption">
+                  <div class="scene-kicker" id="scene-kicker">THE NORTHERN MARCH</div>
+                  <h2 id="scene-title">Where the road goes dark</h2>
+                  <p id="scene-description">A cold wind carries the smell of rain and something burned. Somewhere beyond the trees, a bell rings once.</p>
+                </div>
+                <div class="scene-counter" id="scene-counter">PROLOGUE</div>
+              </div>
+              <div class="encounter" id="encounter">
+                <div class="encounter-heading">
+                  <div>
+                    <div class="mini-label" id="encounter-kicker">YOUR JOURNEY BEGINS</div>
+                    <h3 id="encounter-title">Into the Ashenwood</h3>
+                  </div>
+                  <span class="enemy-seal" id="enemy-seal" aria-hidden="true">✦</span>
+                </div>
+                <p class="encounter-copy" id="encounter-copy">The old king's road is overgrown, but fresh footprints lead east. The wizard's shadow reaches farther every night.</p>
+                <div class="enemy-status" id="enemy-status" hidden>
+                  <div class="enemy-name-row"><span id="enemy-name">Enemy</span><span id="enemy-health-label"></span></div>
+                  <div class="health-track enemy-track"><div class="health-fill enemy-fill" id="enemy-health-fill"></div></div>
+                </div>
+                <div class="action-area" id="action-area">
+                  <button class="primary-button" id="start-button" type="button">Begin the hunt <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="log-panel" aria-label="Adventure log">
+              <div class="log-heading"><span class="log-icon" aria-hidden="true">✧</span> FIELD NOTES <span class="log-rule"></span><span class="log-live">LATEST</span></div>
+              <ol class="log-list" id="log-list" aria-live="polite">
+                <li><span class="log-bullet"></span><span>The trail begins at the edge of the Northern March.</span><time>NOW</time></li>
+              </ol>
+            </section>
+          </div>
+
+          <aside class="sidebar">
+            <section class="status-card">
+              <div class="panel-heading"><span>YOUR VITALS</span><span class="status-icon" aria-hidden="true">◈</span></div>
+              <div class="hero-progress">
+                <div class="hero-identity">
+                  <span class="level-badge" id="level-badge">LV 1</span>
+                  <span class="hero-name"><strong>ROWAN</strong><small>WIZARD HUNTER</small></span>
+                  <span class="gold-total"><span aria-hidden="true">✦</span> <b id="gold-count">0</b></span>
+                </div>
+                <div class="xp-label"><span>EXPERIENCE</span><span id="xp-label">0 / 100 XP</span></div>
+                <div class="health-track xp-track"><div class="health-fill xp-fill" id="xp-fill"></div></div>
+              </div>
+              <div class="vital-block">
+                <div class="vital-label"><span><i class="vital-dot health-dot"></i> VITALITY</span><span class="vital-value" id="player-health-label">100 / 100</span></div>
+                <div class="health-track"><div class="health-fill player-fill" id="player-health-fill"></div></div>
+              </div>
+              <div class="vital-block">
+                <div class="vital-label"><span><i class="vital-dot mana-dot"></i> FOCUS</span><span class="vital-value" id="player-mana-label">30 / 30</span></div>
+                <div class="health-track"><div class="health-fill mana-fill" id="player-mana-fill"></div></div>
+              </div>
+              <div class="inventory-row">
+                <span class="inventory-icon" aria-hidden="true">✚</span>
+                <span>Healing draughts</span>
+                <span class="inventory-count" id="potion-count">3</span>
+              </div>
+              <div class="inventory-row relic-row">
+                <span class="relic-icon" aria-hidden="true">◇</span>
+                <span>Relics collected</span>
+                <span class="inventory-count" id="relic-count">0</span>
+              </div>
+            </section>
+
+            <section class="route-card">
+              <div class="panel-heading"><span>THE TRAIL AHEAD</span><span class="route-progress" id="route-progress">0 / 4</span></div>
+              <ol class="route-list" id="route-list">
+                <li class="route-stop current"><span class="route-marker">01</span><span><strong>The Ashenwood</strong><small>Something stirs in the pines</small></span><span class="route-state">HERE</span></li>
+                <li class="route-stop locked"><span class="route-marker">02</span><span><strong>Hollow Crypt</strong><small>Below the old chapel</small></span><span class="route-state">—</span></li>
+                <li class="route-stop locked"><span class="route-marker">03</span><span><strong>Starwatch</strong><small>A tower above the clouds</small></span><span class="route-state">—</span></li>
+                <li class="route-stop locked"><span class="route-marker">04</span><span><strong>Blackspire Keep</strong><small>The wizard's last refuge</small></span><span class="route-state">—</span></li>
+              </ol>
+              <div class="route-footnote"><span class="footnote-star">✦</span> Every victory brings you closer.</div>
+            </section>
+          </aside>
+        </section>
+      </main>
+      <footer class="footer"><span>EMBER &amp; OAK</span><span>A STORY OF COURAGE, AND A LITTLE LUCK.</span></footer>
+    </div>
+  </body>
+</html>
